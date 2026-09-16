@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Behnoush Akbari | Junior Developer & Process Analyst</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card-bg: #111827;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.15);
+      --border: #1f2937;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 0 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 0;
+    }
+
+    /* Hero Section */
+    .hero {
+      margin-bottom: 60px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-glow);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-family: monospace;
+      margin-bottom: 15px;
+    }
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(to right, #fff, #9ca3af);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-subtitle {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      margin-bottom: 25px;
+      max-width: 700px;
+    }
+    .links-bar {
+      display: flex;
+      gap: 15px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #090d16;
+    }
+    .btn-primary:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Section Global */
+    section {
+      margin-bottom: 60px;
+    }
+    h2 {
+      font-size: 1.4rem;
+      color: #fff;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2::after {
+      content: "";
+      height: 1px;
+      background: var(--border);
+      flex: 1;
+    }
+
+    /* Why Hire Me (The Edge) */
+    .edge-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      padding: 24px;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      color: #d1d5db;
+    }
+
+    /* Projects Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 24px;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease;
+    }
+    .card:hover {
+      border-color: var(--accent);
+    }
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    .card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .tag {
+      background: #1f2937;
+      color: #cbd5e1;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-family: monospace;
+    }
+    .card-links a {
+      font-size: 0.85rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .card-links a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 30px;
+    }
+   .hero {
+  position: relative;
+}
+.avatar-wrapper {
+  position: absolute;
+  top: 3rem;
+  right: 0;
+}
+
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <span class="badge">while(problemExists) { solve(); }</span>
+      <h1>Behnoush Akbari</h1>
+      <div class="avatar-wrapper">
+      <img src="profile.png" alt="Behnoush Akbari" style="width: 200px; border-radius: 50%;">
+      </div>
+      <p class="hero-subtitle">
+        Junior Software Developer with an Industrial Engineering background. I turn operational bottlenecks into clean, structured, and user-friendly web solutions.
+      </p>
+      <div class="links-bar">
+        <a href="resume.html" class="btn btn-primary">View Full Resume</a>
+        <a href="https://github.com" target="_blank" class="btn btn-outline">GitHub Profile</a>
+        <a href="mailto:eng.bhakbari@gmail.com" class="btn btn-outline">Contact Me</a>
+      </div>
+    </header>
+
+    <!-- Why Me / The Edge -->
+    <section>
+      <h2>The Bridge Advantage</h2>
+      <div class="edge-card">
+        <strong>Why an Industrial Engineer in Tech?</strong><br/>
+        Most junior developers focus solely on syntax. With a background in Systems Engineering and Process Analysis, I look at the big picture: <em>Why</em> are we building this, <em>how</em> does data flow across teams, and <em>what</em> is the most efficient user path? I bridge technical implementation with real business logic.
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section>
+      <h2>Featured Projects</h2>
+      <div class="grid">
+        <!-- Project 1 -->
+        <div class="card">
+          <div>
+            <h3>Interactive Bilingual Resume</h3>
+            <p>A responsive, semantic resume with a live EN/DE language switcher, ATS-optimized layout, and single-page print stylesheet.</p>
+            <div class="tags">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3 (Print CSS)</span>
+              <span class="tag">JavaScript</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="resume.html">Live Demo →</a>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="card">
+          <div>
+            <h3>Process Optimization Tracker</h3>
+            <p>An interactive JavaScript dashboard concept designed to visualize workflow cycles and identify operational bottlenecks.</p>
+            <div class="tags">
+              <span class="tag">JavaScript</span>
+              <span class="tag">DOM Manipulation</span>
+              <span class="tag">CSS Grid</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com" target="_blank">View Code on GitHub →</a>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="card">
+          <div>
+            <h3>Data Pipeline & Scripting</h3>
+            <p>Python automation scripts for cleaning, sorting, and structuring messy business CSV/Excel datasets into clean JSON objects.</p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Automation</span>
+              <span class="tag">Data Analysis</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com" target="_blank">View Code on GitHub →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2026 Behnoush Akbari • Designed with precision & clean code.</p>
+    </footer>
+  </div>
+
+</body>
+</html>
