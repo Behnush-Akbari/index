@@ -1,286 +1,969 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Behnoush Akbari | Junior Developer & Process Analyst</title>
+  <title>Behnush Akbari | Industrial Engineering, Python &amp; Agile PM</title>
+  <meta name="description" content="Portfolio of Behnush Akbari — Industrial Engineering Student, Python & SQL Developer, Agile Project Management & Business Analysis (Jira)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #090d16;
-      --card-bg: #111827;
-      --text-main: #f3f4f6;
-      --text-muted: #9ca3af;
+      --bg: #070b14;
+      --bg-elevated: #0e1525;
+      --bg-card: #111a2e;
+      --bg-card-hover: #16223b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.15);
-      --border: #1f2937;
+      --accent-strong: #2563eb;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --success: #34d399;
+      --border: rgba(148, 163, 184, 0.16);
+      --shadow: 0 12px 32px rgba(2, 6, 23, 0.45);
+      --header-bg: rgba(7, 11, 20, 0.82);
     }
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+    html[data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-strong: #1d4ed8;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --success: #059669;
+      --border: rgba(15, 23, 42, 0.11);
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+      --header-bg: rgba(248, 250, 252, 0.86);
     }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      background-color: var(--bg);
-      color: var(--text-main);
-      line-height: 1.6;
-      padding: 0 20px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
     }
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 60px 0;
+    html[lang="fa"] body {
+      font-family: 'Vazirmatn', 'Inter', sans-serif;
     }
 
-    /* Hero Section */
-    .hero {
-      margin-bottom: 60px;
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.09), transparent 38%),
+        radial-gradient(circle at 85% 25%, rgba(37, 99, 235, 0.09), transparent 42%);
     }
-    .badge {
-      display: inline-block;
-      background: var(--accent-glow);
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      padding: 4px 12px;
-      border-radius: 20px;
-      font-size: 0.8rem;
-      font-family: monospace;
-      margin-bottom: 15px;
+
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
     }
-    h1 {
-      font-size: 2.8rem;
-      font-weight: 800;
-      margin-bottom: 12px;
-      background: linear-gradient(to right, #fff, #9ca3af);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero-subtitle {
-      font-size: 1.2rem;
-      color: var(--text-muted);
-      margin-bottom: 25px;
-      max-width: 700px;
-    }
-    .links-bar {
+    .nav-wrap {
       display: flex;
-      gap: 15px;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+      gap: 16px;
     }
-    .btn {
-      display: inline-block;
-      padding: 10px 20px;
-      border-radius: 6px;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: all 0.2s ease;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: #090d16;
-    }
-    .btn-primary:hover {
-      opacity: 0.9;
-      transform: translateY(-2px);
-    }
-    .btn-outline {
-      border: 1px solid var(--border);
-      color: var(--text-main);
-    }
-    .btn-outline:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* Section Global */
-    section {
-      margin-bottom: 60px;
-    }
-    h2 {
-      font-size: 1.4rem;
-      color: #fff;
-      margin-bottom: 20px;
+    .brand {
       display: flex;
       align-items: center;
       gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.3px;
     }
-    h2::after {
-      content: "";
-      height: 1px;
-      background: var(--border);
-      flex: 1;
-    }
-
-    /* Why Hire Me (The Edge) */
-    .edge-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      padding: 24px;
-      border-radius: 8px;
-      font-size: 0.98rem;
-      color: #d1d5db;
-    }
-
-    /* Projects Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-    }
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      padding: 24px;
-      border-radius: 8px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: border-color 0.2s ease;
-    }
-    .card:hover {
-      border-color: var(--accent);
-    }
-    .card h3 {
-      font-size: 1.15rem;
-      margin-bottom: 8px;
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
       color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
     }
-    .card p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 18px;
-    }
-    .tags {
+    nav.nav-links {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    nav.nav-links a:hover { color: var(--accent); }
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-icon, .lang-select {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      height: 36px;
+      padding: 0 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
       gap: 6px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-icon:hover, .lang-select:hover { border-color: var(--accent); }
+    .menu-toggle { display: none; }
+
+    /* Sections */
+    section { padding: 72px 0 12px; }
+    .section-head { margin-bottom: 28px; }
+    .section-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-size: clamp(1.5rem, 2.6vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 36px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
       margin-bottom: 16px;
     }
-    .tag {
-      background: #1f2937;
-      color: #cbd5e1;
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-size: 0.75rem;
-      font-family: monospace;
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.8px;
+      margin-bottom: 12px;
     }
-    .card-links a {
-      font-size: 0.85rem;
+    .hero-role {
+      font-size: 1.12rem;
+      font-weight: 600;
       color: var(--accent);
-      text-decoration: none;
-      font-weight: 500;
+      margin-bottom: 16px;
     }
-    .card-links a:hover {
-      text-decoration: underline;
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 600px;
+      margin-bottom: 26px;
     }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.93rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+    }
+    .btn-outline {
+      background: var(--bg-card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); }
+
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .code-head {
+      display: flex;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-r { background: #ef4444; }
+    .dot-y { background: #f59e0b; }
+    .dot-g { background: #10b981; }
+    .code-body {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.83rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+      direction: ltr;
+      text-align: left;
+    }
+    .code-key { color: var(--accent); }
+    .code-str { color: var(--success); }
+
+    /* Stats & Grid Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .stat-card, .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.45);
+      background: var(--bg-card-hover);
+    }
+    .stat-val {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+    .stat-lbl { font-size: 0.88rem; color: var(--text-muted); margin-top: 4px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+
+    .card-title { font-size: 1.08rem; font-weight: 700; margin-bottom: 8px; }
+    .card-text { font-size: 0.93rem; color: var(--text-muted); }
+
+    /* Tags */
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 26px;
+      border-left: 2px solid var(--border);
+      display: grid;
+      gap: 18px;
+    }
+    html[dir="rtl"] .timeline {
+      padding-left: 0;
+      padding-right: 26px;
+      border-left: none;
+      border-right: 2px solid var(--border);
+    }
+    .timeline-item { position: relative; }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -33px;
+      top: 24px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+    }
+    html[dir="rtl"] .timeline-item::before { left: auto; right: -33px; }
+    .timeline-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .timeline-org { font-size: 0.92rem; color: var(--text-muted); font-weight: 600; margin-bottom: 8px; }
+    .bullet-list { padding-left: 18px; color: var(--text-muted); font-size: 0.92rem; }
+    html[dir="rtl"] .bullet-list { padding-left: 0; padding-right: 18px; }
+    .bullet-list li { margin-bottom: 4px; }
+
+    /* Project Cards */
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .project-link:hover { text-decoration: underline; }
+
+    /* Certifications */
+    .cert-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .cert-id {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 22px;
+    }
+    .contact-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+    }
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text-muted);
+    }
+    .form-control {
+      width: 100%;
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .form-control:focus { outline: none; border-color: var(--accent); }
+    textarea.form-control { min-height: 105px; resize: vertical; }
 
     footer {
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--text-muted);
+      margin-top: 72px;
+      padding: 26px 0;
       border-top: 1px solid var(--border);
-      padding-top: 30px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
     }
-   .hero {
-  position: relative;
-}
-.avatar-wrapper {
-  position: absolute;
-  top: 3rem;
-  right: 0;
-}
 
+    /* Reveal animation */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
+    @media (max-width: 860px) {
+      .hero, .grid-3, .grid-2, .stats-grid, .contact-grid { grid-template-columns: 1fr; }
+      nav.nav-links {
+        display: none;
+        position: absolute;
+        top: 66px;
+        left: 0;
+        right: 0;
+        background: var(--bg-elevated);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        padding: 16px 22px;
+        align-items: flex-start;
+      }
+      nav.nav-links.open { display: flex; }
+      .menu-toggle { display: inline-flex; }
+    }
   </style>
 </head>
 <body>
+  <div class="bg-glow"></div>
 
-  <div class="container">
+  <header>
+    <div class="container nav-wrap">
+      <a href="#home" class="brand">
+        <span class="brand-badge">BA</span>
+        <span data-i18n="brandName">Behnush Akbari</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#skills" data-i18n="navSkills">Skills</a>
+        <a href="#experience" data-i18n="navExp">Experience</a>
+        <a href="#projects" data-i18n="navProjects">Projects</a>
+        <a href="#certifications" data-i18n="navCerts">Certifications</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </nav>
+
+      <div class="nav-controls">
+        <select class="lang-select" id="langSelect" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="de">DE</option>
+          <option value="fa">FA</option>
+        </select>
+        <button class="btn-icon" id="themeToggle" type="button" aria-label="Toggle theme">🌙</button>
+        <button class="btn-icon menu-toggle" id="menuToggle" type="button" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
     <!-- Hero -->
-    <header class="hero">
-      <span class="badge">while(problemExists) { solve(); }</span>
-      <h1>Behnoush Akbari</h1>
-      <div class="avatar-wrapper">
-      <img src="profile.png" alt="Behnoush Akbari" style="width: 200px; border-radius: 50%;">
+    <section class="hero" id="home">
+      <div>
+        <div class="hero-pill" data-i18n="heroPill">Industrial Engineering × Software &amp; Agile PM</div>
+        <h1 data-i18n="heroName">Behnush Akbari</h1>
+        <div class="hero-role" data-i18n="heroRole">Industrial Engineering Student | Python &amp; SQL Developer | Agile Project Management &amp; Business Analysis (Jira)</div>
+        <p class="hero-desc" data-i18n="heroDesc">
+          Bridging Industrial Engineering principles with Python, SQL, and Agile methodologies to turn complex operational workflows into clean, data-driven digital systems.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary" data-i18n="ctaContact">Get in Touch</a>
+          <a href="https://github.com/Behnush-Akbari" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+          <a href="https://www.linkedin.com/in/eng-bhnush-akbari/" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
+        </div>
       </div>
-      <p class="hero-subtitle">
-        Junior Software Developer with an Industrial Engineering background. I turn operational bottlenecks into clean, structured, and user-friendly web solutions.
-      </p>
-      <div class="links-bar">
-        <a href="resume.html" class="btn btn-primary">View Full Resume</a>
-        <a href="https://github.com" target="_blank" class="btn btn-outline">GitHub Profile</a>
-        <a href="mailto:eng.bhakbari@gmail.com" class="btn btn-outline">Contact Me</a>
-      </div>
-    </header>
 
-    <!-- Why Me / The Edge -->
-    <section>
-      <h2>The Bridge Advantage</h2>
-      <div class="edge-card">
-        <strong>Why an Industrial Engineer in Tech?</strong><br/>
-        Most junior developers focus solely on syntax. With a background in Systems Engineering and Process Analysis, I look at the big picture: <em>Why</em> are we building this, <em>how</em> does data flow across teams, and <em>what</em> is the most efficient user path? I bridge technical implementation with real business logic.
+      <div class="hero-card">
+        <div class="code-head">
+          <span class="dot dot-r"></span>
+          <span class="dot dot-y"></span>
+          <span class="dot dot-g"></span>
+        </div>
+        <pre class="code-body"><code><span class="code-key">const</span> profile = {
+  name: <span class="code-str">"Behnush Akbari"</span>,
+  focus: [<span class="code-str">"Python &amp; SQL"</span>, <span class="code-str">"Agile PM / PO"</span>, <span class="code-str">"Process Opt."</span>],
+  tools: [<span class="code-str">"Jira"</span>, <span class="code-str">"Git"</span>, <span class="code-str">"MySQL"</span>, <span class="code-str">"VS Code"</span>],
+  languages: {
+    german: <span class="code-str">"B1 → B2 (interview-ready)"</span>,
+    english: <span class="code-str">"B1 (working proficiency)"</span>,
+    persian: <span class="code-str">"Native"</span>
+  }
+};</code></pre>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="reveal">
+      <div class="section-head">
+        <div class="section-kicker" data-i18n="aboutKicker">01 / Profile</div>
+        <h2 class="section-title" data-i18n="aboutTitle">About Me</h2>
+      </div>
+      <div class="card">
+        <p class="card-text" data-i18n="aboutBody" style="font-size: 0.98rem;">
+          I combine an Industrial Engineering background with hands-on software development and Agile Project &amp; Product Management skills to build efficient, data-driven systems and streamlined workflows. Currently focused on bridging business processes and modern technology—working with Python, SQL (MySQL / SQL Server), HTML5/CSS3, and Agile tools like Jira to turn complex operational needs into practical digital solutions.
+        </p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-val">110h+</div>
+          <div class="stat-lbl" data-i18n="stat1">Certified Python Training (IRTVTO)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">7</div>
+          <div class="stat-lbl" data-i18n="stat2">Verified Tech &amp; Agile Certifications</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">B1 → B2</div>
+          <div class="stat-lbl" data-i18n="stat3">German &amp; English Interview-Ready</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Capabilities -->
+    <section class="reveal">
+      <div class="section-head">
+        <div class="section-kicker" data-i18n="capKicker">02 / Capabilities</div>
+        <h2 class="section-title" data-i18n="capTitle">What I Bring to a Team</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3 class="card-title" data-i18n="cap1Title">Python &amp; SQL Development</h3>
+          <p class="card-text" data-i18n="cap1Text">Clean object-oriented Python scripting, relational database design with MySQL / SQL Server, and modern web fundamentals (TypeScript, JS, HTML5, CSS3).</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title" data-i18n="cap2Title">Agile PM &amp; Business Analysis</h3>
+          <p class="card-text" data-i18n="cap2Text">Requirement gathering, backlog organization, Scrum ceremonies, and transparent sprint tracking using Jira and structured PMO practices.</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title" data-i18n="cap3Title">Process &amp; CRM Automation</h3>
+          <p class="card-text" data-i18n="cap3Text">Applying Industrial Engineering optimization to eliminate workflow bottlenecks, automate CRM data capture, and connect technical &amp; operational teams.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="reveal">
+      <div class="section-head">
+        <div class="section-kicker" data-i18n="skillsKicker">03 / Stack</div>
+        <h2 class="section-title" data-i18n="skillsTitle">Technical &amp; Management Skills</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title" data-i18n="sk1">Programming &amp; Web</h3>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">OOP</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="card-title" data-i18n="sk2">Databases &amp; Data</h3>
+          <div class="tags">
+            <span class="tag">SQL</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">SQL Server</span>
+            <span class="tag">Data Analysis</span>
+            <span class="tag">Business Data Management</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="card-title" data-i18n="sk3">Project &amp; Product Management</h3>
+          <div class="tags">
+            <span class="tag">Agile Methodologies</span>
+            <span class="tag">Scrum</span>
+            <span class="tag">Product Ownership</span>
+            <span class="tag">Jira</span>
+            <span class="tag">Business Analysis</span>
+            <span class="tag">PMO Services</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="card-title" data-i18n="sk4">Tools &amp; Process Engineering</h3>
+          <div class="tags">
+            <span class="tag">Git &amp; GitHub</span>
+            <span class="tag">VS Code</span>
+            <span class="tag">Workflow Automation</span>
+            <span class="tag">CRM Systems</span>
+            <span class="tag">Process Improvement</span>
+            <span class="tag">Cross-Team Collaboration</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Education -->
+    <section id="experience" class="reveal">
+      <div class="section-head">
+        <div class="section-kicker" data-i18n="expKicker">04 / Background</div>
+        <h2 class="section-title" data-i18n="expTitle">Experience &amp; Education</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item card">
+          <div class="timeline-meta">Nov 2026 &ndash; Present</div>
+          <h3 class="card-title" data-i18n="exp1Title">Web Developer</h3>
+          <div class="timeline-org" data-i18n="exp1Org">Arianeel &middot; Freelance</div>
+          <ul class="bullet-list">
+            <li data-i18n="exp1B1">Designed and developed the company&rsquo;s web application and frontend interfaces using TypeScript, HTML5, CSS3, and JavaScript.</li>
+            <li data-i18n="exp1B2">Translated business requirements into responsive, user-friendly UI components and structured digital workflows.</li>
+            <li data-i18n="exp1B3">Maintained clean, modular, and version-controlled codebases using Git and GitHub for reliable iterations.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item card">
+          <div class="timeline-meta">Sep 2023 &ndash; Present</div>
+          <h3 class="card-title" data-i18n="edu1Title">B.Sc. in Industrial Engineering</h3>
+          <div class="timeline-org" data-i18n="edu1Org">Islamic Azad University, Mashhad Branch</div>
+          <p class="card-text" data-i18n="edu1Desc">Focus on Operations Research, Process Optimization, Systems Analysis, and Project Management.</p>
+        </div>
+
+        <div class="timeline-item card">
+          <div class="timeline-meta">Sep 2020 &ndash; Sep 2023</div>
+          <h3 class="card-title" data-i18n="edu2Title">High School Diploma &mdash; Mathematics &amp; Physics</h3>
+          <div class="timeline-org" data-i18n="edu2Org">Sama High School (Islamic Azad University System, Mashhad)</div>
+          <p class="card-text" data-i18n="edu2Desc">Student Council Member &amp; Competitive Badminton Team Member.</p>
+        </div>
       </div>
     </section>
 
     <!-- Projects -->
-    <section>
-      <h2>Featured Projects</h2>
-      <div class="grid">
-        <!-- Project 1 -->
+    <section id="projects" class="reveal">
+      <div class="section-head">
+        <div class="section-kicker" data-i18n="projKicker">05 / Portfolio</div>
+        <h2 class="section-title" data-i18n="projTitle">Featured GitHub Projects</h2>
+      </div>
+      <div class="grid-2">
         <div class="card">
-          <div>
-            <h3>Interactive Bilingual Resume</h3>
-            <p>A responsive, semantic resume with a live EN/DE language switcher, ATS-optimized layout, and single-page print stylesheet.</p>
-            <div class="tags">
-              <span class="tag">HTML5</span>
-              <span class="tag">CSS3 (Print CSS)</span>
-              <span class="tag">JavaScript</span>
-            </div>
-          </div>
-          <div class="card-links">
-            <a href="resume.html">Live Demo →</a>
-          </div>
+          <h3 class="card-title">ARIANEEL-SYSTEM</h3>
+          <p class="card-text" data-i18n="p1Desc">TypeScript-based system application project structured with modular architecture and version-controlled workflows on GitHub.</p>
+          <div class="tags"><span class="tag">TypeScript</span><span class="tag">Architecture</span><span class="tag">GitHub</span></div>
+          <a class="project-link" href="https://github.com/Behnush-Akbari/ARIANEEL-SYSTEM" target="_blank" rel="noopener">View Repository &rarr;</a>
         </div>
-
-        <!-- Project 2 -->
         <div class="card">
-          <div>
-            <h3>Process Optimization Tracker</h3>
-            <p>An interactive JavaScript dashboard concept designed to visualize workflow cycles and identify operational bottlenecks.</p>
-            <div class="tags">
-              <span class="tag">JavaScript</span>
-              <span class="tag">DOM Manipulation</span>
-              <span class="tag">CSS Grid</span>
-            </div>
-          </div>
-          <div class="card-links">
-            <a href="https://github.com" target="_blank">View Code on GitHub →</a>
-          </div>
+          <h3 class="card-title">Learn-Deutsch Web App</h3>
+          <p class="card-text" data-i18n="p2Desc">Interactive JavaScript web application built to support structured German language learning and vocabulary practice.</p>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">Web App</span><span class="tag">German Learning</span></div>
+          <a class="project-link" href="https://github.com/Behnush-Akbari/learn-Deutsch" target="_blank" rel="noopener">View Repository &rarr;</a>
         </div>
-
-        <!-- Project 3 -->
         <div class="card">
-          <div>
-            <h3>Data Pipeline & Scripting</h3>
-            <p>Python automation scripts for cleaning, sorting, and structuring messy business CSV/Excel datasets into clean JSON objects.</p>
-            <div class="tags">
-              <span class="tag">Python</span>
-              <span class="tag">Automation</span>
-              <span class="tag">Data Analysis</span>
-            </div>
-          </div>
-          <div class="card-links">
-            <a href="https://github.com" target="_blank">View Code on GitHub →</a>
-          </div>
+          <h3 class="card-title">Python Basics &amp; Console Practice</h3>
+          <p class="card-text" data-i18n="p3Desc">Python problem-solving exercises and an interactive console-based cafe management system built with clean OOP logic.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">OOP</span><span class="tag">CLI</span></div>
+          <a class="project-link" href="https://github.com/Behnush-Akbari/python-basics-practice" target="_blank" rel="noopener">View Repository &rarr;</a>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Personal Portfolio Website</h3>
+          <p class="card-text" data-i18n="p4Desc">Responsive multilingual (EN/DE/FA) portfolio engineered with semantic HTML5, modern CSS variables, and dark/light theme support.</p>
+          <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span></div>
+          <a class="project-link" href="https://github.com/Behnush-Akbari/index" target="_blank" rel="noopener">View Repository &rarr;</a>
         </div>
       </div>
     </section>
 
-    <!-- Footer -->
-    <footer>
-      <p>© 2026 Behnoush Akbari • Designed with precision & clean code.</p>
-    </footer>
-  </div>
+    <!-- Certifications & Languages -->
+    <section id="certifications" class="reveal">
+      <div class="section-head">
+        <div class="section-kicker" data-i18n="certKicker">06 / Credentials</div>
+        <h2 class="section-title" data-i18n="certTitle">Licenses, Certifications &amp; Languages</h2>
+      </div>
+      <div class="grid-2" style="margin-bottom: 18px;">
+        <div class="cert-item">
+          <div>
+            <strong>Python Programming (110 Hours &middot; 83/100)</strong>
+            <div class="card-text">Iran Technical &amp; Vocational Training Organization (IRTVTO) &middot; Nov 2026</div>
+          </div>
+          <a class="cert-id" href="https://cert.irantvto.ir" target="_blank" rel="noopener">ID: 45623527 &nearr;</a>
+        </div>
+        <div class="cert-item">
+          <div>
+            <strong>Agile Project Management Tools &amp; Techniques (8h)</strong>
+            <div class="card-text">Vidia HUB &middot; Oct 2026</div>
+          </div>
+          <span class="cert-id">VH-1405-001580</span>
+        </div>
+        <div class="cert-item">
+          <div>
+            <strong>Project Management Tools and Techniques (3h)</strong>
+            <div class="card-text">Vidia HUB &middot; Oct 2026</div>
+          </div>
+          <span class="cert-id">VH-1405-001579</span>
+        </div>
+        <div class="cert-item">
+          <div>
+            <strong>Jira Fundamentals (Agile Project Management, 4h)</strong>
+            <div class="card-text">Vidia HUB &middot; Oct 2026</div>
+          </div>
+          <span class="cert-id">VH-1405-001577</span>
+        </div>
+        <div class="cert-item">
+          <div>
+            <strong>Introduction to Business Analysis (4h)</strong>
+            <div class="card-text">Vidia HUB &middot; Oct 2026</div>
+          </div>
+          <span class="cert-id">VH-1405-001471</span>
+        </div>
+        <div class="cert-item">
+          <div>
+            <strong>Soft Skills &amp; Team Collaboration (14h Total)</strong>
+            <div class="card-text">Vidia HUB &middot; Oct 2026</div>
+          </div>
+          <span class="cert-id">VH-1405-001581 / 1184</span>
+        </div>
+      </div>
 
+      <div class="grid-3">
+        <div class="card">
+          <h3 class="card-title">Deutsch / German</h3>
+          <p class="card-text" data-i18n="langDe">B1 (Preparing for B2 &mdash; interview-ready)</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">English</h3>
+          <p class="card-text" data-i18n="langEn">B1 (Professional working proficiency)</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Persian / فارسی</h3>
+          <p class="card-text" data-i18n="langFa">Native or bilingual proficiency</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="reveal">
+      <div class="section-head">
+        <div class="section-kicker" data-i18n="contactKicker">07 / Connect</div>
+        <h2 class="section-title" data-i18n="contactTitle">Get in Touch</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="card">
+          <h3 class="card-title" data-i18n="contactDirect">Direct Contact</h3>
+          <p class="card-text" style="margin-bottom: 16px;" data-i18n="contactSub">
+            Feel free to reach out for technical collaborations, project discussions, or career opportunities.
+          </p>
+          <div class="contact-row">
+            <span>Email</span>
+            <a href="mailto:eng.bhakbari@gmail.com" style="color: var(--accent); font-weight: 600;">eng.bhakbari@gmail.com</a>
+          </div>
+          <div class="contact-row">
+            <span>LinkedIn</span>
+            <a href="https://www.linkedin.com/in/eng-bhnush-akbari/" target="_blank" rel="noopener" style="color: var(--accent); font-weight: 600;">/in/eng-bhnush-akbari</a>
+          </div>
+          <div class="contact-row">
+            <span>GitHub</span>
+            <a href="https://github.com/Behnush-Akbari" target="_blank" rel="noopener" style="color: var(--accent); font-weight: 600;">@Behnush-Akbari</a>
+          </div>
+          <button type="button" class="btn btn-outline" id="copyEmailBtn" style="width: 100%; justify-content: center; margin-top: 6px;" data-i18n="copyEmail">Copy Email Address</button>
+        </div>
+
+        <form class="card" id="contactForm">
+          <div class="form-group">
+            <label for="senderName" data-i18n="formName">Your Name</label>
+            <input id="senderName" class="form-control" type="text" required placeholder="Alex Weber" />
+          </div>
+          <div class="form-group">
+            <label for="senderEmail" data-i18n="formEmail">Your Email</label>
+            <input id="senderEmail" class="form-control" type="email" required placeholder="name@company.com" />
+          </div>
+          <div class="form-group">
+            <label for="senderMsg" data-i18n="formMsg">Message</label>
+            <textarea id="senderMsg" class="form-control" required placeholder="Hello Behnush..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;" data-i18n="formSend">Send Message</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 Behnush Akbari</span>
+      <span>Built with HTML5, CSS3 &amp; Vanilla JS</span>
+    </footer>
+  </main>
+
+  <script>
+    const translations = {
+      en: {
+        brandName: 'Behnush Akbari',
+        navAbout: 'About', navSkills: 'Skills', navExp: 'Experience', navProjects: 'Projects', navCerts: 'Certifications', navContact: 'Contact',
+        heroPill: 'Industrial Engineering × Software & Agile PM',
+        heroName: 'Behnush Akbari',
+        heroRole: 'Industrial Engineering Student | Python & SQL Developer | Agile Project Management & Business Analysis (Jira)',
+        heroDesc: 'Bridging Industrial Engineering principles with Python, SQL, and Agile methodologies to turn complex operational workflows into clean, data-driven digital systems.',
+        ctaContact: 'Get in Touch',
+        aboutKicker: '01 / Profile', aboutTitle: 'About Me',
+        aboutBody: 'I combine an Industrial Engineering background with hands-on software development and Agile Project & Product Management skills to build efficient, data-driven systems and streamlined workflows. Currently focused on bridging business processes and modern technology—working with Python, SQL (MySQL / SQL Server), HTML5/CSS3, and Agile tools like Jira to turn complex operational needs into practical digital solutions.',
+        stat1: 'Certified Python Training (IRTVTO)', stat2: 'Verified Tech & Agile Certifications', stat3: 'German & English Interview-Ready',
+        capKicker: '02 / Capabilities', capTitle: 'What I Bring to a Team',
+        cap1Title: 'Python & SQL Development', cap1Text: 'Clean object-oriented Python scripting, relational database design with MySQL / SQL Server, and modern web fundamentals (TypeScript, JS, HTML5, CSS3).',
+        cap2Title: 'Agile PM & Business Analysis', cap2Text: 'Requirement gathering, backlog organization, Scrum ceremonies, and transparent sprint tracking using Jira and structured PMO practices.',
+        cap3Title: 'Process & CRM Automation', cap3Text: 'Applying Industrial Engineering optimization to eliminate workflow bottlenecks, automate CRM data capture, and connect technical & operational teams.',
+        skillsKicker: '03 / Stack', skillsTitle: 'Technical & Management Skills',
+        sk1: 'Programming & Web', sk2: 'Databases & Data', sk3: 'Project & Product Management', sk4: 'Tools & Process Engineering',
+        expKicker: '04 / Background', expTitle: 'Experience & Education',
+        exp1Title: 'Web Developer', exp1Org: 'Arianeel · Freelance',
+        exp1B1: 'Designed and developed the company’s web application and frontend interfaces using TypeScript, HTML5, CSS3, and JavaScript.',
+        exp1B2: 'Translated business requirements into responsive, user-friendly UI components and structured digital workflows.',
+        exp1B3: 'Maintained clean, modular, and version-controlled codebases using Git and GitHub for reliable iterations.',
+        edu1Title: 'B.Sc. in Industrial Engineering', edu1Org: 'Islamic Azad University, Mashhad Branch', edu1Desc: 'Focus on Operations Research, Process Optimization, Systems Analysis, and Project Management.',
+        edu2Title: 'High School Diploma — Mathematics & Physics', edu2Org: 'Sama High School (Islamic Azad University System, Mashhad)', edu2Desc: 'Student Council Member & Competitive Badminton Team Member.',
+        projKicker: '05 / Portfolio', projTitle: 'Featured GitHub Projects',
+        p1Desc: 'TypeScript-based system application project structured with modular architecture and version-controlled workflows on GitHub.',
+        p2Desc: 'Interactive JavaScript web application built to support structured German language learning and vocabulary practice.',
+        p3Desc: 'Python problem-solving exercises and an interactive console-based cafe management system built with clean OOP logic.',
+        p4Desc: 'Responsive multilingual (EN/DE/FA) portfolio engineered with semantic HTML5, modern CSS variables, and dark/light theme support.',
+        certKicker: '06 / Credentials', certTitle: 'Licenses, Certifications & Languages',
+        langDe: 'B1 (Preparing for B2 — interview-ready)', langEn: 'B1 (Professional working proficiency)', langFa: 'Native or bilingual proficiency',
+        contactKicker: '07 / Connect', contactTitle: 'Get in Touch', contactDirect: 'Direct Contact',
+        contactSub: 'Feel free to reach out for technical collaborations, project discussions, or career opportunities.',
+        copyEmail: 'Copy Email Address', formName: 'Your Name', formEmail: 'Your Email', formMsg: 'Message', formSend: 'Send Message'
+      },
+      de: {
+        brandName: 'Behnush Akbari',
+        navAbout: 'Über mich', navSkills: 'Kompetenzen', navExp: 'Werdegang', navProjects: 'Projekte', navCerts: 'Zertifikate', navContact: 'Kontakt',
+        heroPill: 'Wirtschaftsingenieurwesen × Software & Agile PM',
+        heroName: 'Behnush Akbari',
+        heroRole: 'Studentin Wirtschaftsingenieurwesen | Python & SQL | Agiles Projektmanagement & Business Analyse (Jira)',
+        heroDesc: 'Ich verbinde Prinzipien des Wirtschaftsingenieurwesens mit Python, SQL und agilen Methoden, um komplexe Geschäftsprozesse in effiziente, datengetriebene digitale Lösungen zu überführen.',
+        ctaContact: 'Kontakt aufnehmen',
+        aboutKicker: '01 / Profil', aboutTitle: 'Über mich',
+        aboutBody: 'Ich kombiniere meinen Hintergrund im Wirtschaftsingenieurwesen mit praktischer Softwareentwicklung sowie agilem Projekt- und Produktmanagement. Mein Fokus liegt auf der Verbindung von Geschäftsprozessen und moderner Technologie – mit Python, SQL (MySQL / SQL Server), HTML5/CSS3 und Jira.',
+        stat1: 'Zertifiziertes Python-Training (IRTVTO)', stat2: 'Anerkannte Tech- & Agile-Zertifikate', stat3: 'Deutsch & Englisch für Interviews bereit',
+        capKicker: '02 / Stärken', capTitle: 'Mein Beitrag im Team',
+        cap1Title: 'Python- & SQL-Entwicklung', cap1Text: 'Saubere objektorientierte Python-Programmierung, relationale Datenbanken mit MySQL / SQL Server sowie Webgrundlagen (TypeScript, JS, HTML5, CSS3).',
+        cap2Title: 'Agiles PM & Business Analyse', cap2Text: 'Anforderungsanalyse, Backlog-Strukturierung, Scrum-Prozesse und transparentes Sprint-Tracking mit Jira.',
+        cap3Title: 'Prozess- & CRM-Optimierung', cap3Text: 'Identifikation von Engpässen, Automatisierung von CRM-Workflows und enge Zusammenarbeit zwischen Fachbereichen und IT.',
+        skillsKicker: '03 / Kenntnisse', skillsTitle: 'Technische & Methodische Kompetenzen',
+        sk1: 'Programmierung & Web', sk2: 'Datenbanken & Daten', sk3: 'Projekt- & Produktmanagement', sk4: 'Tools & Prozessoptimierung',
+        expKicker: '04 / Werdegang', expTitle: 'Praxiserfahrung & Ausbildung',
+        exp1Title: 'Webentwicklerin', exp1Org: 'Arianeel · Freelance',
+        exp1B1: 'Entwurf und Entwicklung der Webanwendung und Frontend-Oberflächen des Unternehmens mit TypeScript, HTML5, CSS3 und JavaScript.',
+        exp1B2: 'Übersetzung geschäftlicher Anforderungen in responsive, benutzerfreundliche UI-Komponenten und strukturierte digitale Workflows.',
+        exp1B3: 'Pflege einer sauberen, modularen Codebasis mit Git und GitHub für zuverlässige Iterationen.',
+        edu1Title: 'B.Sc. Wirtschaftsingenieurwesen (Industrial Engineering)', edu1Org: 'Islamic Azad University, Mashhad Branch', edu1Desc: 'Schwerpunkte: Operations Research, Prozessoptimierung, Systemanalyse und Projektmanagement.',
+        edu2Title: 'Abitur — Mathematik & Physik', edu2Org: 'Sama High School, Maschhad', edu2Desc: 'Mitglied im Schülerrat und im Badminton-Wettkampfteam.',
+        projKicker: '05 / Portfolio', projTitle: 'Ausgewählte GitHub-Projekte',
+        p1Desc: 'Modulares TypeScript-Systemprojekt mit strukturierter Code-Architektur und Versionskontrolle auf GitHub.',
+        p2Desc: 'Interaktive JavaScript-Webanwendung zur Unterstützung beim Deutschlernen und Wortschatztraining.',
+        p3Desc: 'Python-Übungsprojekte sowie ein interaktives konsolenbasiertes Café-Management-System mit OOP-Logik.',
+        p4Desc: 'Responsives, dreisprachiges Portfolio (EN/DE/FA) mit semantischem HTML5, CSS-Variablen und Dark/Light-Modus.',
+        certKicker: '06 / Nachweise', certTitle: 'Zertifikate & Sprachen',
+        langDe: 'B1 (Vorbereitung auf B2 — bereit für Vorstellungsgespräche)', langEn: 'B1 (Fließend im Arbeitskontext)', langFa: 'Muttersprache',
+        contactKicker: '07 / Kontakt', contactTitle: 'Kontakt aufnehmen', contactDirect: 'Direkter Kontakt',
+        contactSub: 'Ich freue mich über Nachrichten zu technischen Projekten, Kooperationen oder beruflichen Möglichkeiten.',
+        copyEmail: 'E-Mail-Adresse kopieren', formName: 'Ihr Name', formEmail: 'Ihre E-Mail', formMsg: 'Nachricht', formSend: 'Nachricht senden'
+      },
+      fa: {
+        brandName: 'بهنوش اکبری',
+        navAbout: 'درباره من', navSkills: 'مهارت‌ها', navExp: 'سوابق و تحصیلات', navProjects: 'پروژه‌ها', navCerts: 'مدارک', navContact: 'تماس',
+        heroPill: 'مهندسی صنایع × توسعه نرم‌افزار و مدیریت پروژه چابک',
+        heroName: 'بهنوش اکبری',
+        heroRole: 'دانشجوی مهندسی صنایع | برنامه‌نویس Python و SQL | مدیریت پروژه چابک و تحلیل کسب‌وکار (Jira)',
+        heroDesc: 'ترکیب اصول مهندسی صنایع با برنامه‌نویسی پایتون، SQL و متدولوژی چابک برای تبدیل فرآیندهای پیچیده به سیستم‌های دیجیتال کارآمد و داده‌محور.',
+        ctaContact: 'تماس با من',
+        aboutKicker: '۰۱ / پروفایل', aboutTitle: 'درباره من',
+        aboutBody: 'دانش و دیدگاه مهندسی صنایع را با مهارت‌های عملی توسعه نرم‌افزار و مدیریت پروژه/محصول چابک ترکیب می‌کنم تا سیستم‌های کارآمد و فرآیندهای بهینه بسازم. تمرکز فعلی من بر پیوند دادن نیازهای کسب‌وکار با فناوری‌های مدرن از جمله Python، SQL (MySQL / SQL Server)، HTML5/CSS3 و ابزار Jira است.',
+        stat1: 'دوره معتبر برنامه‌نویسی پایتون', stat2: 'مدرک بین‌المللی و فنی معتبر', stat3: 'آماده مصاحبه به آلمانی و انگلیسی',
+        capKicker: '۰۲ / توانمندی‌ها', capTitle: 'حوزه‌های تخصصی',
+        cap1Title: 'توسعه پایتون و SQL', cap1Text: 'برنامه‌نویسی شی‌گرا با Python، طراحی و مدیریت پایگاه داده با MySQL / SQL Server و توسعه وب با TypeScript، JS و HTML5/CSS3.',
+        cap2Title: 'مدیریت پروژه چابک و تحلیل کسب‌وکار', cap2Text: 'تحلیل نیازمندی‌ها، مدیریت بک‌لاگ، اجرای اسکرام و پیگیری شفاف اسپرینت‌ها با Jira و استانداردهای PMO.',
+        cap3Title: 'بهینه‌سازی فرآیند و اتوماسیون CRM', cap3Text: 'به کارگیری رویکرد مهندسی صنایع برای حذف گلوگاه‌ها، اتوماسیون ثبت داده‌های CRM و هماهنگی بین تیم‌های فنی و عملیاتی.',
+        skillsKicker: '۰۳ / مهارت‌ها', skillsTitle: 'مهارت‌های فنی و مدیریتی',
+        sk1: 'برنامه‌نویسی و وب', sk2: 'پایگاه داده و تحلیل داده', sk3: 'مدیریت پروژه و محصول', sk4: 'ابزارها و مهندسی فرآیند',
+        expKicker: '۰۴ / سوابق', expTitle: 'تجربه کاری و تحصیلات',
+        exp1Title: 'توسعه‌دهنده وب‌سایت (Web Developer)', exp1Org: 'شرکت اریانیل (Arianeel) · فریلنسری',
+        exp1B1: 'طراحی و توسعه وب‌اپلیکیشن و رابط کاربری وب‌سایت شرکت با استفاده از TypeScript، HTML5، CSS3 و JavaScript.',
+        exp1B2: 'تبدیل نیازمندی‌های کسب‌وکار به کامپوننت‌های واکنش‌گرا (Responsive) و جریان‌های کاری ساختاریافته.',
+        exp1B3: 'نگهداری کدبیس تمیز و ماژولار با کنترل نسخه Git و GitHub برای به‌روزرسانی‌های پایدار.',
+        edu1Title: 'کارشناسی مهندسی صنایع', edu1Org: 'دانشگاه آزاد اسلامی واحد مشهد', edu1Desc: 'تمرکز بر تحقیق در عملیات، بهینه‌سازی فرآیندها، تحلیل سیستم‌ها و مدیریت پروژه.',
+        edu2Title: 'دیپلم ریاضی و فیزیک', edu2Org: 'دبیرستان سما مشهد', edu2Desc: 'عضو شورای دانش‌آموزی و تیم بدمینتون.',
+        projKicker: '۰۵ / نمونه‌کارها', projTitle: 'پروژه‌های منتخب گیتهاب',
+        p1Desc: 'پروژه سیستم کاربردی مبتنی بر TypeScript با معماری ماژولار و کنترل نسخه در گیتهاب.',
+        p2Desc: 'وب‌اپلیکیشن تعاملی جاوااسکریپت برای یادگیری ساختاریافته زبان آلمانی.',
+        p3Desc: 'مجموعه تمرین‌های الگوریتمی پایتون و سیستم مدیریت کافه تحت کنسول با منطق شی‌گرا.',
+        p4Desc: 'وب‌سایت پورتفولیو سه‌زبانه (انگلیسی/آلمانی/فارسی) با HTML5، CSS3 و پشتیبانی از تم تیره و روشن.',
+        certKicker: '۰۶ / گواهینامه‌ها', certTitle: 'مدارک معتبر و زبان‌ها',
+        langDe: 'سطح B1 (در حال آمادگی برای B2 — آماده مصاحبه)', langEn: 'سطح B1 (مهارت کاری حرفه‌ای)', langFa: 'زبان مادری',
+        contactKicker: '۰۷ / ارتباط', contactTitle: 'تماس با من', contactDirect: 'راه‌های ارتباطی مستقیم',
+        contactSub: 'برای همکاری‌های فنی، پروژه‌ها یا فرصت‌های شغلی می‌توانید از راه‌های زیر پیام دهید.',
+        copyEmail: 'کپی کردن ایمیل', formName: 'نام شما', formEmail: 'ایمیل شما', formMsg: 'پیام', formSend: 'ارسال پیام'
+      }
+    };
+
+    const langSelect = document.getElementById('langSelect');
+    const htmlEl = document.documentElement;
+    function applyLanguage(lang) {
+      const dict = translations[lang] || translations.en;
+      htmlEl.lang = lang;
+      htmlEl.dir = lang === 'fa' ? 'rtl' : 'ltr';
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      localStorage.setItem('ba_lang', lang);
+    }
+    langSelect.addEventListener('change', (e) => applyLanguage(e.target.value));
+    const savedLang = localStorage.getItem('ba_lang');
+    if (savedLang && translations[savedLang]) {
+      langSelect.value = savedLang;
+      applyLanguage(savedLang);
+    }
+
+    const themeBtn = document.getElementById('themeToggle');
+    function applyTheme(theme) {
+      htmlEl.setAttribute('data-theme', theme);
+      themeBtn.textContent = theme === 'dark' ? '🌙' : '☀️';
+      localStorage.setItem('ba_theme', theme);
+    }
+    themeBtn.addEventListener('click', () => {
+      applyTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+    const savedTheme = localStorage.getItem('ba_theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') applyTheme(savedTheme);
+
+    document.getElementById('menuToggle').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+    document.querySelectorAll('#navLinks a').forEach((link) => {
+      link.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+    });
+
+    document.getElementById('copyEmailBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('copyEmailBtn');
+      const prev = btn.textContent;
+      try {
+        await navigator.clipboard.writeText('eng.bhakbari@gmail.com');
+        btn.textContent = htmlEl.lang === 'fa' ? 'کپی شد!' : htmlEl.lang === 'de' ? 'Kopiert!' : 'Copied!';
+        setTimeout(() => { btn.textContent = prev; }, 1800);
+      } catch {
+        window.location.href = 'mailto:eng.bhakbari@gmail.com';
+      }
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const email = document.getElementById('senderEmail').value.trim();
+      const msg = document.getElementById('senderMsg').value.trim();
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+      const body = encodeURIComponent(`From: ${name} (${email})\n\n${msg}`);
+      window.location.href = `mailto:eng.bhakbari@gmail.com?subject=${subject}&body=${body}`;
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
 </body>
 </html>
