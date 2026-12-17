@@ -1,0 +1,8 @@
+services:
+  portfolio:
+    build: .
+    container_name: behnush-portfolio
+    restart: unless-stopped
+    ports:
+      # If using a host reverse proxy (Nginx/Caddy/Traefik) for HTTPS, change to "8080:80"
+      - "80:80"
